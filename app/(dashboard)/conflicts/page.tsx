@@ -81,19 +81,12 @@ function ConflictCard(props: {
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{conflict.description || "No description provided."}</p>
-      <div className="mt-2 flex flex-wrap gap-1">
-        {conflict.affected_slots.length ? (
-          conflict.affected_slots.slice(0, 8).map((slotId) => (
-            <Badge key={slotId} variant="outline" className="font-mono text-[10px]">
-              {slotId}
-            </Badge>
-          ))
-        ) : (
-          <Badge variant="outline" className="text-[10px]">
-            No slot id
-          </Badge>
-        )}
-      </div>
+      {conflict.resolution ? (
+        <p className="mt-2 text-xs">
+          <span className="font-medium">Recommendation:</span>{" "}
+          <span className="text-muted-foreground">{conflict.resolution}</span>
+        </p>
+      ) : null}
       {showActions ? (
         <div className="mt-3 flex items-center justify-end gap-2">
           <Button size="sm" variant="outline" onClick={() => onIgnore?.(conflict.id)} disabled={busy}>

@@ -1,5 +1,31 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
+function resolveApiBaseCandidates(): string[] { 
+  const candidates = new Set<string>([API_BASE_URL]); 
+  if (typeof window !== "undefined") { 
+    const host = window.location.hostname; 
+    if (host) { 
+      candidates.add(`http://${host}:8000`); 
+    } 
+    candidates.add("http://localhost:8000"); 
+    candidates.add("http://127.0.0.1:8000"); 
+  } 
+  return Array.from(candidates); 
+} 
+
+async function fetchWithApiFallback(path: string, init?: RequestInit): Promise<Response> { 
+  const candidates = resolveApiBaseCandidates(); 
+  let lastError: Error | null = null; 
+  for (const base of candidates) { 
+    try { 
+      return await fetch(`${base}${path}`, init); 
+    } catch (err) { 
+      lastError = err instanceof Error ? err : new Error("Network error"); 
+    } 
+  } 
+  throw lastError ?? new Error("Unable to reach backend API"); 
+}
+
 function getAuthHeaders(): HeadersInit {
   if (typeof window === "undefined") {
     return {};
@@ -36,7 +62,7 @@ export interface ActivityLogItem {
 }
 
 export async function listActivityLogs(): Promise<ActivityLogItem[]> {
-  const response = await fetch(`${API_BASE_URL}/api/activity/logs`, {
+  const response = await fetchWithApiFallback(`/api/activity/logs`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ActivityLogItem[]>(response, "Unable to load activity logs");

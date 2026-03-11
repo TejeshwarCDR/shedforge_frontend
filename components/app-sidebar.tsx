@@ -19,6 +19,10 @@ import {
   Bell,
   LifeBuoy,
   MessageSquareWarning,
+  AlertCircle,
+  FileCheck,
+  Activity,
+  LineChart,
 } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import {
@@ -97,6 +101,16 @@ const schedulingItems = [
     href: "/timetable-collaboration",
     icon: Calendar,
   },
+  {
+    title: "Collaborative Activity",
+    href: "/collaborative-activity",
+    icon: Activity,
+  },
+  {
+    title: "Conflicts",
+    href: "/conflicts",
+    icon: AlertCircle,
+  },
 ];
 
 const analyticsItems = [
@@ -157,24 +171,9 @@ const studentNavItems = [
     icon: Calendar,
   },
   {
-    title: "Issues",
-    href: "/issues",
-    icon: MessageSquareWarning,
-  },
-  {
-    title: "Feedback",
-    href: "/feedback",
-    icon: MessageSquareWarning,
-  },
-  {
-    title: "Notifications",
-    href: "/notifications",
-    icon: Bell,
-  },
-  {
-    title: "Help",
-    href: "/help",
-    icon: LifeBuoy,
+    title: "Collaborative Activity",
+    href: "/collaborative-activity",
+    icon: Activity,
   },
 ];
 
@@ -200,29 +199,9 @@ const facultyNavItems = [
     icon: Clock,
   },
   {
-    title: "Leave Requests",
-    href: "/leaves",
-    icon: FileText,
-  },
-  {
-    title: "Issues",
-    href: "/issues",
-    icon: MessageSquareWarning,
-  },
-  {
-    title: "Feedback",
-    href: "/feedback",
-    icon: MessageSquareWarning,
-  },
-  {
-    title: "Notifications",
-    href: "/notifications",
-    icon: Bell,
-  },
-  {
-    title: "Help",
-    href: "/help",
-    icon: LifeBuoy,
+    title: "Collaborative Activity",
+    href: "/collaborative-activity",
+    icon: Activity,
   },
 ];
 

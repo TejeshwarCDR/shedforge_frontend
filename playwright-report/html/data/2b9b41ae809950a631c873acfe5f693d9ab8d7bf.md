@@ -1,0 +1,732 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - img [ref=e9]
+        - generic [ref=e12]:
+          - generic [ref=e13]: ShedForge
+          - generic [ref=e14]: Admin Console
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Main Menu
+          - list [ref=e19]:
+            - listitem [ref=e20]:
+              - link "Dashboard" [ref=e21] [cursor=pointer]:
+                - /url: /dashboard
+                - img [ref=e22]
+                - generic [ref=e27]: Dashboard
+            - listitem [ref=e28]:
+              - link "Programs" [ref=e29] [cursor=pointer]:
+                - /url: /programs
+                - img [ref=e30]
+                - generic [ref=e33]: Programs
+        - generic [ref=e34]:
+          - generic [ref=e35]: Academic Data
+          - list [ref=e37]:
+            - listitem [ref=e38]:
+              - link "Faculty" [ref=e39] [cursor=pointer]:
+                - /url: /faculty
+                - img [ref=e40]
+                - generic [ref=e45]: Faculty
+            - listitem [ref=e46]:
+              - link "Student List" [ref=e47] [cursor=pointer]:
+                - /url: /students
+                - img [ref=e48]
+                - generic [ref=e53]: Student List
+            - listitem [ref=e54]:
+              - link "Courses" [ref=e55] [cursor=pointer]:
+                - /url: /courses
+                - img [ref=e56]
+                - generic [ref=e58]: Courses
+            - listitem [ref=e59]:
+              - link "Electives" [ref=e60] [cursor=pointer]:
+                - /url: /electives
+                - img [ref=e61]
+                - generic [ref=e63]: Electives
+            - listitem [ref=e64]:
+              - link "Rooms" [ref=e65] [cursor=pointer]:
+                - /url: /rooms
+                - img [ref=e66]
+                - generic [ref=e69]: Rooms
+        - generic [ref=e70]:
+          - generic [ref=e71]: Scheduling
+          - list [ref=e73]:
+            - listitem [ref=e74]:
+              - link "Constraints" [ref=e75] [cursor=pointer]:
+                - /url: /constraints
+                - img [ref=e76]
+                - generic [ref=e77]: Constraints
+            - listitem [ref=e78]:
+              - link "Generator" [ref=e79] [cursor=pointer]:
+                - /url: /generator
+                - img [ref=e80]
+                - generic [ref=e82]: Generator
+            - listitem [ref=e83]:
+              - link "Schedule" [ref=e84] [cursor=pointer]:
+                - /url: /schedule
+                - img [ref=e85]
+                - generic [ref=e87]: Schedule
+            - listitem [ref=e88]:
+              - link "Timetable Hub" [ref=e89] [cursor=pointer]:
+                - /url: /timetable-collaboration
+                - img [ref=e90]
+                - generic [ref=e92]: Timetable Hub
+            - listitem [ref=e93]:
+              - link "Collaborative Activity" [ref=e94] [cursor=pointer]:
+                - /url: /collaborative-activity
+                - img [ref=e95]
+                - generic [ref=e97]: Collaborative Activity
+            - listitem [ref=e98]:
+              - link "Conflicts" [ref=e99] [cursor=pointer]:
+                - /url: /conflicts
+                - img [ref=e100]
+                - generic [ref=e102]: Conflicts
+        - generic [ref=e103]:
+          - generic [ref=e104]: Reports
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - link "Analytics" [ref=e108] [cursor=pointer]:
+                - /url: /analytics
+                - img [ref=e109]
+                - generic [ref=e111]: Analytics
+            - listitem [ref=e112]:
+              - link "Versions" [ref=e113] [cursor=pointer]:
+                - /url: /versions
+                - img [ref=e114]
+                - generic [ref=e116]: Versions
+        - generic [ref=e117]:
+          - generic [ref=e118]: System
+          - list [ref=e120]:
+            - listitem [ref=e121]:
+              - link "Notifications" [ref=e122] [cursor=pointer]:
+                - /url: /notifications
+                - img [ref=e123]
+                - generic [ref=e126]: Notifications
+            - listitem [ref=e127]:
+              - link "Feedback" [ref=e128] [cursor=pointer]:
+                - /url: /feedback
+                - img [ref=e129]
+                - generic [ref=e131]: Feedback
+            - listitem [ref=e132]:
+              - link "Issues" [ref=e133] [cursor=pointer]:
+                - /url: /issues
+                - img [ref=e134]
+                - generic [ref=e136]: Issues
+            - listitem [ref=e137]:
+              - link "Help" [ref=e138] [cursor=pointer]:
+                - /url: /help
+                - img [ref=e139]
+                - generic [ref=e146]: Help
+            - listitem [ref=e147]:
+              - link "Settings" [ref=e148] [cursor=pointer]:
+                - /url: /settings
+                - img [ref=e149]
+                - generic [ref=e152]: Settings
+      - generic [ref=e154]:
+        - generic [ref=e156]: A
+        - generic [ref=e157]:
+          - generic [ref=e158]: Admin 1773197993784-712
+          - generic [ref=e159]: admin
+        - button "Log out" [ref=e160]:
+          - img [ref=e161]
+          - generic [ref=e164]: Log out
+    - main [ref=e165]:
+      - generic [ref=e167]:
+        - button "Toggle Sidebar" [ref=e168]:
+          - img
+          - generic [ref=e169]: Toggle Sidebar
+        - button "Change theme" [ref=e170]:
+          - img
+      - main [ref=e171]:
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - generic [ref=e175]:
+              - heading "Dashboard" [level=1] [ref=e176]
+              - paragraph [ref=e177]: Live operational view from published timetable data
+            - generic [ref=e178]:
+              - generic [ref=e179]: "Backend: ok"
+              - button "Export" [ref=e180]:
+                - img
+                - text: Export
+          - generic [ref=e181]:
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: System Analytics & Insights
+                - generic [ref=e186]: Resource health, user activity, and timetable optimization quality in one view
+              - generic [ref=e187]:
+                - generic [ref=e188]:
+                  - generic [ref=e189]: Program Picker
+                  - combobox [ref=e190]:
+                    - generic: All programs
+                    - img
+                - link "Go Analytics" [ref=e191] [cursor=pointer]:
+                  - /url: /analytics
+                  - text: Go Analytics
+                  - img
+            - generic [ref=e193]:
+              - generic [ref=e196]:
+                - generic [ref=e197]:
+                  - paragraph [ref=e198]: Programs
+                  - paragraph [ref=e199]: "4"
+                - img [ref=e201]
+              - generic [ref=e207]:
+                - generic [ref=e208]:
+                  - paragraph [ref=e209]: Courses
+                  - paragraph [ref=e210]: "54"
+                - img [ref=e212]
+              - generic [ref=e216]:
+                - generic [ref=e217]:
+                  - paragraph [ref=e218]: Faculty
+                  - paragraph [ref=e219]: "70"
+                - img [ref=e221]
+              - generic [ref=e228]:
+                - generic [ref=e229]:
+                  - paragraph [ref=e230]: Rooms
+                  - paragraph [ref=e231]: "31"
+                - img [ref=e233]
+              - generic [ref=e237]:
+                - generic [ref=e238]:
+                  - paragraph [ref=e239]: Active Users (14d)
+                  - paragraph [ref=e240]: "4"
+                - img [ref=e242]
+              - generic [ref=e247]:
+                - generic [ref=e248]:
+                  - paragraph [ref=e249]: Unread Notifications
+                  - paragraph [ref=e250]: "4490"
+                - img [ref=e252]
+          - generic [ref=e257]:
+            - generic [ref=e258]:
+              - generic [ref=e259]: Analysis Context
+              - generic [ref=e260]: Scope, snapshot health, and interpretation guardrails for dashboard metrics
+            - generic [ref=e262]:
+              - generic [ref=e264]:
+                - paragraph [ref=e265]: Timetable Scope
+                - paragraph [ref=e266]: Scoped Snapshot Active
+                - paragraph [ref=e267]: Metrics are computed from the published timetable within the selected scope.
+              - generic [ref=e269]:
+                - paragraph [ref=e270]: Published Slots
+                - paragraph [ref=e271]: "752"
+                - paragraph [ref=e272]: "Sections: 8 • Courses: 21"
+              - generic [ref=e274]:
+                - paragraph [ref=e275]: Snapshot Updated
+                - paragraph [ref=e276]: 3/11/2026, 8:09:27 AM
+                - paragraph [ref=e277]: "Generated: 3/11/2026, 8:30:44 AM"
+          - generic [ref=e278]:
+            - generic [ref=e280]:
+              - generic [ref=e281]:
+                - generic [ref=e282]: Resource Utilization
+                - generic [ref=e283]: Coverage across rooms, faculty assignments, and configured sections
+              - generic [ref=e284]: All Programs
+            - generic [ref=e285]:
+              - generic [ref=e286]:
+                - generic [ref=e287]:
+                  - generic [ref=e288]: Room Utilization
+                  - generic [ref=e289]: 47.1%
+                - progressbar [ref=e290]
+                - paragraph [ref=e292]: Percentage of room-minute capacity used by scheduled teaching slots.
+                - paragraph [ref=e293]: "Formula: scheduled_room_minutes / (rooms_total * grid_minutes) * 100"
+              - generic [ref=e294]:
+                - generic [ref=e295]:
+                  - generic [ref=e296]: Faculty Utilization
+                  - generic [ref=e297]: 37.2%
+                - progressbar [ref=e298]
+                - paragraph [ref=e300]: Percentage of faculty workload capacity consumed by primary + assistant assignments.
+                - paragraph [ref=e301]: "Formula: scheduled_faculty_minutes / sum(faculty_max_hours * 60) * 100"
+              - generic [ref=e302]:
+                - generic [ref=e303]:
+                  - generic [ref=e304]: Section Coverage
+                  - generic [ref=e305]: 25.0%
+                - progressbar [ref=e306]
+                - paragraph [ref=e308]: Configured sections that appear in the published timetable at least once.
+                - paragraph [ref=e309]: "Formula: scheduled_sections / configured_sections * 100"
+              - generic [ref=e310]:
+                - generic [ref=e312]:
+                  - paragraph [ref=e313]: Total Room Capacity
+                  - paragraph [ref=e314]: "1860"
+                - generic [ref=e316]:
+                  - paragraph [ref=e317]: Configured Seat Capacity
+                  - paragraph [ref=e318]: "4020"
+                - generic [ref=e320]:
+                  - paragraph [ref=e321]: Scheduled Seat-Periods
+                  - paragraph [ref=e322]: "45120"
+              - generic [ref=e323]:
+                - paragraph [ref=e324]: Data Scope
+                - paragraph [ref=e325]: Metrics are computed from the published timetable within the selected scope.
+                - paragraph [ref=e326]: "Snapshot: 3/11/2026, 8:30:44 AM"
+          - generic [ref=e327]:
+            - generic [ref=e328]:
+              - generic [ref=e329]: Operational Queries
+              - generic [ref=e330]: Current status distribution for notifications, leaves, issues, and feedback
+            - generic [ref=e331]:
+              - generic [ref=e332]:
+                - paragraph [ref=e333]: Notifications
+                - generic [ref=e334]:
+                  - generic [ref=e335]: "System: 3511"
+                  - generic [ref=e336]: "Timetable: 1026"
+                  - generic [ref=e337]: "Feedback: 0"
+                  - generic [ref=e338]: "Issue: 0"
+                  - generic [ref=e339]: "Workflow: 0"
+              - generic [ref=e340]:
+                - paragraph [ref=e341]: Leave Requests
+                - generic [ref=e342]:
+                  - generic [ref=e343]: "Pending: 2"
+                  - generic [ref=e344]: "Approved: 0"
+                  - generic [ref=e345]: "Rejected: 0"
+              - generic [ref=e346]:
+                - paragraph [ref=e347]: Issues
+                - generic [ref=e348]:
+                  - generic [ref=e349]: "In Progress: 0"
+                  - generic [ref=e350]: "Open: 0"
+                  - generic [ref=e351]: "Resolved: 0"
+              - generic [ref=e352]:
+                - paragraph [ref=e353]: Feedback
+                - generic [ref=e354]:
+                  - generic [ref=e355]: "Awaiting User: 0"
+                  - generic [ref=e356]: "Closed: 0"
+                  - generic [ref=e357]: "Open: 0"
+                  - generic [ref=e358]: "Resolved: 0"
+                  - generic [ref=e359]: "Under Review: 0"
+          - generic [ref=e360]:
+            - button "Active Conflicts 5" [ref=e361]:
+              - generic [ref=e362]:
+                - img
+                - text: Active Conflicts
+              - generic [ref=e363]: "5"
+            - button "Leave Requests 2" [ref=e364]:
+              - generic [ref=e365]:
+                - img
+                - text: Leave Requests
+              - generic [ref=e366]: "2"
+            - button "Reports & Feedback 0" [ref=e367]:
+              - generic [ref=e368]:
+                - img
+                - text: Reports & Feedback
+              - generic [ref=e369]: "0"
+          - generic [ref=e370]:
+            - link "Generate Timetable" [ref=e371] [cursor=pointer]:
+              - /url: /generator
+              - img
+              - generic [ref=e372]: Generate Timetable
+            - link "Review Current" [ref=e373] [cursor=pointer]:
+              - /url: /schedule
+              - img
+              - generic [ref=e374]: Review Current
+            - link "Compare Versions" [ref=e375] [cursor=pointer]:
+              - /url: /versions
+              - img
+              - generic [ref=e376]: Compare Versions
+            - link "Resolve Conflicts" [ref=e377] [cursor=pointer]:
+              - /url: /conflicts
+              - img
+              - generic [ref=e378]: Resolve Conflicts
+          - generic [ref=e379]:
+            - link "Manage Faculty Update teaching resources" [ref=e380] [cursor=pointer]:
+              - /url: /faculty
+              - generic [ref=e381]:
+                - img
+              - generic [ref=e382]:
+                - paragraph [ref=e383]: Manage Faculty
+                - paragraph [ref=e384]: Update teaching resources
+              - img
+            - link "Manage Courses Maintain course catalog" [ref=e385] [cursor=pointer]:
+              - /url: /courses
+              - generic [ref=e386]:
+                - img
+              - generic [ref=e387]:
+                - paragraph [ref=e388]: Manage Courses
+                - paragraph [ref=e389]: Maintain course catalog
+              - img
+            - link "Manage Rooms Control room inventory" [ref=e390] [cursor=pointer]:
+              - /url: /rooms
+              - generic [ref=e391]:
+                - img
+              - generic [ref=e392]:
+                - paragraph [ref=e393]: Manage Rooms
+                - paragraph [ref=e394]: Control room inventory
+              - img
+          - generic [ref=e395]:
+            - generic [ref=e396]:
+              - generic [ref=e397]:
+                - generic [ref=e398]: Optimization Summary
+                - generic [ref=e399]: Computed from the currently published timetable
+              - generic [ref=e400]:
+                - generic [ref=e401]:
+                  - generic [ref=e402]:
+                    - paragraph [ref=e403]: Constraint Satisfaction
+                    - generic [ref=e404]:
+                      - generic [ref=e405]: 75.7%
+                      - progressbar [ref=e406]
+                  - generic [ref=e408]:
+                    - paragraph [ref=e409]: Conflicts Detected
+                    - generic [ref=e410]:
+                      - generic [ref=e411]: "146"
+                      - generic [ref=e412]:
+                        - img
+                        - text: Review needed
+                  - generic [ref=e413]:
+                    - paragraph [ref=e414]: Technique
+                    - text: Evolutionary Algorithm
+                  - generic [ref=e415]:
+                    - paragraph [ref=e416]: Estimated Iterations
+                    - text: "0"
+                - generic [ref=e417]:
+                  - generic [ref=e418]: "Compute time: N/A"
+                  - generic [ref=e419]: "Generated: 3/11/2026, 8:09:27 AM"
+            - generic [ref=e420]:
+              - generic [ref=e421]:
+                - generic [ref=e422]: Constraint Intelligence
+                - generic [ref=e423]: Live status of enforced scheduling rules
+              - table [ref=e426]:
+                - rowgroup [ref=e427]:
+                  - row "Constraint Satisfaction Status" [ref=e428]:
+                    - columnheader "Constraint" [ref=e429]
+                    - columnheader "Satisfaction" [ref=e430]
+                    - columnheader "Status" [ref=e431]
+                - rowgroup [ref=e432]:
+                  - row "Faculty Availability 100% satisfied" [ref=e433]:
+                    - cell "Faculty Availability" [ref=e434]
+                    - cell "100%" [ref=e435]:
+                      - generic [ref=e436]: 100%
+                    - cell "satisfied" [ref=e437]:
+                      - generic [ref=e438]: satisfied
+                  - row "Room Capacity 100% satisfied" [ref=e439]:
+                    - cell "Room Capacity" [ref=e440]
+                    - cell "100%" [ref=e441]:
+                      - generic [ref=e442]: 100%
+                    - cell "satisfied" [ref=e443]:
+                      - generic [ref=e444]: satisfied
+                  - row "Conflict-Free Allocation 82% partial" [ref=e445]:
+                    - cell "Conflict-Free Allocation" [ref=e446]
+                    - cell "82%" [ref=e447]:
+                      - generic [ref=e448]: 82%
+                    - cell "partial" [ref=e449]:
+                      - generic [ref=e450]: partial
+                  - row "Lab Continuity 96.6% satisfied" [ref=e451]:
+                    - cell "Lab Continuity" [ref=e452]
+                    - cell "96.6%" [ref=e453]:
+                      - generic [ref=e454]: 96.6%
+                    - cell "satisfied" [ref=e455]:
+                      - generic [ref=e456]: satisfied
+                  - row "Workload Balance 0% violated" [ref=e457]:
+                    - cell "Workload Balance" [ref=e458]
+                    - cell "0%" [ref=e459]:
+                      - generic [ref=e460]: 0%
+                    - cell "violated" [ref=e461]:
+                      - generic [ref=e462]: violated
+          - generic [ref=e463]:
+            - generic [ref=e464]:
+              - generic [ref=e465]: Faculty Workload Analytics
+              - generic [ref=e466]: Assigned weekly teaching load from published timetable
+            - img [ref=e472]:
+              - generic [ref=e476]:
+                - generic [ref=e478]: P.
+                - generic [ref=e480]: G.
+                - generic [ref=e482]: V.
+                - generic [ref=e484]: T.
+                - generic [ref=e486]: R.
+                - generic [ref=e488]: T.
+                - generic [ref=e490]: C.
+                - generic [ref=e492]: K.
+                - generic [ref=e494]: R.
+                - generic [ref=e496]: Vijai
+                - generic [ref=e498]: J
+                - generic [ref=e500]: P.K
+              - generic [ref=e502]:
+                - generic [ref=e504]: "0"
+                - generic [ref=e506]: "15"
+                - generic [ref=e508]: "30"
+                - generic [ref=e510]: "45"
+                - generic [ref=e512]: "60"
+          - generic [ref=e566]:
+            - generic [ref=e567]:
+              - generic [ref=e568]: Weekly Timetable Grid
+              - generic [ref=e569]: "View weekly schedule by one filter at a time: Class, Teacher, or Classroom."
+            - generic [ref=e570]:
+              - generic [ref=e571]:
+                - generic [ref=e572]:
+                  - generic [ref=e573]: Filter Type
+                  - combobox [ref=e574]:
+                    - generic: Class
+                    - img
+                - generic [ref=e575]:
+                  - generic [ref=e576]: Class
+                  - combobox [ref=e577]:
+                    - generic: Semester 2 • Section A
+                    - img
+              - table [ref=e579]:
+                - rowgroup [ref=e580]:
+                  - row "Time Monday Tuesday Wednesday Thursday Friday" [ref=e581]:
+                    - columnheader "Time" [ref=e582]
+                    - columnheader "Monday" [ref=e583]
+                    - columnheader "Tuesday" [ref=e584]
+                    - columnheader "Wednesday" [ref=e585]
+                    - columnheader "Thursday" [ref=e586]
+                    - columnheader "Friday" [ref=e587]
+                - rowgroup [ref=e588]:
+                  - row "08:50 - 09:40 23MAT117 (P) A No Faculty Required Language Lab 23MAT116 A No Faculty Required C304 22ADM111 (P) A No Faculty Required Language Lab" [ref=e589]:
+                    - rowheader "08:50 - 09:40" [ref=e590]:
+                      - paragraph [ref=e591]: 08:50 - 09:40
+                    - cell [ref=e592]
+                    - cell "23MAT117 (P) A No Faculty Required Language Lab" [ref=e594]:
+                      - generic [ref=e596]:
+                        - paragraph [ref=e597]: 23MAT117 (P)
+                        - paragraph [ref=e598]: A
+                        - paragraph [ref=e599]: No Faculty Required
+                        - paragraph [ref=e600]: Language Lab
+                    - cell [ref=e601]
+                    - cell "23MAT116 A No Faculty Required C304" [ref=e603]:
+                      - generic [ref=e605]:
+                        - paragraph [ref=e606]: 23MAT116
+                        - paragraph [ref=e607]: A
+                        - paragraph [ref=e608]: No Faculty Required
+                        - paragraph [ref=e609]: C304
+                    - cell "22ADM111 (P) A No Faculty Required Language Lab" [ref=e610]:
+                      - generic [ref=e612]:
+                        - paragraph [ref=e613]: 22ADM111 (P)
+                        - paragraph [ref=e614]: A
+                        - paragraph [ref=e615]: No Faculty Required
+                        - paragraph [ref=e616]: Language Lab
+                  - row "09:40 - 10:30 23MAT117 (P) A No Faculty Required Language Lab 23CSE111 A Bharathi D. C104" [ref=e617]:
+                    - rowheader "09:40 - 10:30" [ref=e618]:
+                      - paragraph [ref=e619]: 09:40 - 10:30
+                    - cell [ref=e620]
+                    - cell "23MAT117 (P) A No Faculty Required Language Lab" [ref=e622]:
+                      - generic [ref=e624]:
+                        - paragraph [ref=e625]: 23MAT117 (P)
+                        - paragraph [ref=e626]: A
+                        - paragraph [ref=e627]: No Faculty Required
+                        - paragraph [ref=e628]: Language Lab
+                    - cell "23CSE111 A Bharathi D. C104" [ref=e629]:
+                      - generic [ref=e631]:
+                        - paragraph [ref=e632]: 23CSE111
+                        - paragraph [ref=e633]: A
+                        - paragraph [ref=e634]: Bharathi D.
+                        - paragraph [ref=e635]: C104
+                    - cell [ref=e636]
+                    - cell [ref=e638]
+                  - row "10:30 - 10:45 SHORT BREAK Short Break Reserved non-teaching slot. Short Break Reserved non-teaching slot. Short Break Reserved non-teaching slot. Short Break Reserved non-teaching slot. Short Break Reserved non-teaching slot." [ref=e640]:
+                    - rowheader "10:30 - 10:45 SHORT BREAK" [ref=e641]:
+                      - paragraph [ref=e642]: 10:30 - 10:45
+                      - generic [ref=e643]: SHORT BREAK
+                    - cell "Short Break Reserved non-teaching slot." [ref=e644]:
+                      - generic [ref=e645]:
+                        - paragraph [ref=e646]: Short Break
+                        - paragraph [ref=e647]: Reserved non-teaching slot.
+                    - cell "Short Break Reserved non-teaching slot." [ref=e648]:
+                      - generic [ref=e649]:
+                        - paragraph [ref=e650]: Short Break
+                        - paragraph [ref=e651]: Reserved non-teaching slot.
+                    - cell "Short Break Reserved non-teaching slot." [ref=e652]:
+                      - generic [ref=e653]:
+                        - paragraph [ref=e654]: Short Break
+                        - paragraph [ref=e655]: Reserved non-teaching slot.
+                    - cell "Short Break Reserved non-teaching slot." [ref=e656]:
+                      - generic [ref=e657]:
+                        - paragraph [ref=e658]: Short Break
+                        - paragraph [ref=e659]: Reserved non-teaching slot.
+                    - cell "Short Break Reserved non-teaching slot." [ref=e660]:
+                      - generic [ref=e661]:
+                        - paragraph [ref=e662]: Short Break
+                        - paragraph [ref=e663]: Reserved non-teaching slot.
+                  - row "10:45 - 11:35 23MEE115 (P) A No Faculty Required No Classroom Required 23MAT116 (P) A No Faculty Required Distributed System and IOT Lab 23MAT117 A No Faculty Required F403" [ref=e664]:
+                    - rowheader "10:45 - 11:35" [ref=e665]:
+                      - paragraph [ref=e666]: 10:45 - 11:35
+                    - cell "23MEE115 (P) A No Faculty Required No Classroom Required" [ref=e667]:
+                      - generic [ref=e669]:
+                        - paragraph [ref=e670]: 23MEE115 (P)
+                        - paragraph [ref=e671]: A
+                        - paragraph [ref=e672]: No Faculty Required
+                        - paragraph [ref=e673]: No Classroom Required
+                    - cell [ref=e674]
+                    - cell [ref=e676]
+                    - cell "23MAT116 (P) A No Faculty Required Distributed System and IOT Lab" [ref=e678]:
+                      - generic [ref=e680]:
+                        - paragraph [ref=e681]: 23MAT116 (P)
+                        - paragraph [ref=e682]: A
+                        - paragraph [ref=e683]: No Faculty Required
+                        - paragraph [ref=e684]: Distributed System and IOT Lab
+                    - cell "23MAT117 A No Faculty Required F403" [ref=e685]:
+                      - generic [ref=e687]:
+                        - paragraph [ref=e688]: 23MAT117
+                        - paragraph [ref=e689]: A
+                        - paragraph [ref=e690]: No Faculty Required
+                        - paragraph [ref=e691]: F403
+                  - row "11:35 - 12:25 23MEE115 (P) A No Faculty Required No Classroom Required 23CSE113 A Abirami K. C102 23CSE111 A Bharathi D. C104 23MAT116 (P) A No Faculty Required Distributed System and IOT Lab 23CSE113 A Abirami K. C102" [ref=e692]:
+                    - rowheader "11:35 - 12:25" [ref=e693]:
+                      - paragraph [ref=e694]: 11:35 - 12:25
+                    - cell "23MEE115 (P) A No Faculty Required No Classroom Required" [ref=e695]:
+                      - generic [ref=e697]:
+                        - paragraph [ref=e698]: 23MEE115 (P)
+                        - paragraph [ref=e699]: A
+                        - paragraph [ref=e700]: No Faculty Required
+                        - paragraph [ref=e701]: No Classroom Required
+                    - cell "23CSE113 A Abirami K. C102" [ref=e702]:
+                      - generic [ref=e704]:
+                        - paragraph [ref=e705]: 23CSE113
+                        - paragraph [ref=e706]: A
+                        - paragraph [ref=e707]: Abirami K.
+                        - paragraph [ref=e708]: C102
+                    - cell "23CSE111 A Bharathi D. C104" [ref=e709]:
+                      - generic [ref=e711]:
+                        - paragraph [ref=e712]: 23CSE111
+                        - paragraph [ref=e713]: A
+                        - paragraph [ref=e714]: Bharathi D.
+                        - paragraph [ref=e715]: C104
+                    - cell "23MAT116 (P) A No Faculty Required Distributed System and IOT Lab" [ref=e716]:
+                      - generic [ref=e718]:
+                        - paragraph [ref=e719]: 23MAT116 (P)
+                        - paragraph [ref=e720]: A
+                        - paragraph [ref=e721]: No Faculty Required
+                        - paragraph [ref=e722]: Distributed System and IOT Lab
+                    - cell "23CSE113 A Abirami K. C102" [ref=e723]:
+                      - generic [ref=e725]:
+                        - paragraph [ref=e726]: 23CSE113
+                        - paragraph [ref=e727]: A
+                        - paragraph [ref=e728]: Abirami K.
+                        - paragraph [ref=e729]: C102
+                  - row "12:25 - 13:15 23MEE115 (P) A No Faculty Required No Classroom Required 23CSE111 A Bharathi D. C104 23MAT116 A No Faculty Required F405 22ADM111 A No Faculty Required F401" [ref=e730]:
+                    - rowheader "12:25 - 13:15" [ref=e731]:
+                      - paragraph [ref=e732]: 12:25 - 13:15
+                    - cell "23MEE115 (P) A No Faculty Required No Classroom Required" [ref=e733]:
+                      - generic [ref=e735]:
+                        - paragraph [ref=e736]: 23MEE115 (P)
+                        - paragraph [ref=e737]: A
+                        - paragraph [ref=e738]: No Faculty Required
+                        - paragraph [ref=e739]: No Classroom Required
+                    - cell "23CSE111 A Bharathi D. C104" [ref=e740]:
+                      - generic [ref=e742]:
+                        - paragraph [ref=e743]: 23CSE111
+                        - paragraph [ref=e744]: A
+                        - paragraph [ref=e745]: Bharathi D.
+                        - paragraph [ref=e746]: C104
+                    - cell [ref=e747]
+                    - cell "23MAT116 A No Faculty Required F405" [ref=e749]:
+                      - generic [ref=e751]:
+                        - paragraph [ref=e752]: 23MAT116
+                        - paragraph [ref=e753]: A
+                        - paragraph [ref=e754]: No Faculty Required
+                        - paragraph [ref=e755]: F405
+                    - cell "22ADM111 A No Faculty Required F401" [ref=e756]:
+                      - generic [ref=e758]:
+                        - paragraph [ref=e759]: 22ADM111
+                        - paragraph [ref=e760]: A
+                        - paragraph [ref=e761]: No Faculty Required
+                        - paragraph [ref=e762]: F401
+                  - row "13:15 - 14:05 LUNCH BREAK Lunch Break Reserved non-teaching slot. Lunch Break Reserved non-teaching slot. Lunch Break Reserved non-teaching slot. Lunch Break Reserved non-teaching slot. Lunch Break Reserved non-teaching slot." [ref=e763]:
+                    - rowheader "13:15 - 14:05 LUNCH BREAK" [ref=e764]:
+                      - paragraph [ref=e765]: 13:15 - 14:05
+                      - generic [ref=e766]: LUNCH BREAK
+                    - cell "Lunch Break Reserved non-teaching slot." [ref=e767]:
+                      - generic [ref=e768]:
+                        - paragraph [ref=e769]: Lunch Break
+                        - paragraph [ref=e770]: Reserved non-teaching slot.
+                    - cell "Lunch Break Reserved non-teaching slot." [ref=e771]:
+                      - generic [ref=e772]:
+                        - paragraph [ref=e773]: Lunch Break
+                        - paragraph [ref=e774]: Reserved non-teaching slot.
+                    - cell "Lunch Break Reserved non-teaching slot." [ref=e775]:
+                      - generic [ref=e776]:
+                        - paragraph [ref=e777]: Lunch Break
+                        - paragraph [ref=e778]: Reserved non-teaching slot.
+                    - cell "Lunch Break Reserved non-teaching slot." [ref=e779]:
+                      - generic [ref=e780]:
+                        - paragraph [ref=e781]: Lunch Break
+                        - paragraph [ref=e782]: Reserved non-teaching slot.
+                    - cell "Lunch Break Reserved non-teaching slot." [ref=e783]:
+                      - generic [ref=e784]:
+                        - paragraph [ref=e785]: Lunch Break
+                        - paragraph [ref=e786]: Reserved non-teaching slot.
+                  - row "14:05 - 14:55 23PHY115 (T) A No Faculty Required A203 22ADM111 A No Faculty Required D407" [ref=e787]:
+                    - rowheader "14:05 - 14:55" [ref=e788]:
+                      - paragraph [ref=e789]: 14:05 - 14:55
+                    - cell "23PHY115 (T) A No Faculty Required A203" [ref=e790]:
+                      - generic [ref=e792]:
+                        - paragraph [ref=e793]: 23PHY115 (T)
+                        - paragraph [ref=e794]: A
+                        - paragraph [ref=e795]: No Faculty Required
+                        - paragraph [ref=e796]: A203
+                    - cell [ref=e797]
+                    - cell "22ADM111 A No Faculty Required D407" [ref=e799]:
+                      - generic [ref=e801]:
+                        - paragraph [ref=e802]: 22ADM111
+                        - paragraph [ref=e803]: A
+                        - paragraph [ref=e804]: No Faculty Required
+                        - paragraph [ref=e805]: D407
+                    - cell [ref=e806]
+                    - cell [ref=e808]
+                  - row "14:55 - 15:45 23PHY115 A No Faculty Required D407 23CSE113 (P) A Abirami K. IT Lab 3 23MAT117 A No Faculty Required A204 23MAT116 A No Faculty Required F405 23CSE111 (P) A Abirami K. IT Lab 3" [ref=e810]:
+                    - rowheader "14:55 - 15:45" [ref=e811]:
+                      - paragraph [ref=e812]: 14:55 - 15:45
+                    - cell "23PHY115 A No Faculty Required D407" [ref=e813]:
+                      - generic [ref=e815]:
+                        - paragraph [ref=e816]: 23PHY115
+                        - paragraph [ref=e817]: A
+                        - paragraph [ref=e818]: No Faculty Required
+                        - paragraph [ref=e819]: D407
+                    - cell "23CSE113 (P) A Abirami K. IT Lab 3" [ref=e820]:
+                      - generic [ref=e822]:
+                        - paragraph [ref=e823]: 23CSE113 (P)
+                        - paragraph [ref=e824]: A
+                        - paragraph [ref=e825]: Abirami K.
+                        - paragraph [ref=e826]: IT Lab 3
+                    - cell "23MAT117 A No Faculty Required A204" [ref=e827]:
+                      - generic [ref=e829]:
+                        - paragraph [ref=e830]: 23MAT117
+                        - paragraph [ref=e831]: A
+                        - paragraph [ref=e832]: No Faculty Required
+                        - paragraph [ref=e833]: A204
+                    - cell "23MAT116 A No Faculty Required F405" [ref=e834]:
+                      - generic [ref=e836]:
+                        - paragraph [ref=e837]: 23MAT116
+                        - paragraph [ref=e838]: A
+                        - paragraph [ref=e839]: No Faculty Required
+                        - paragraph [ref=e840]: F405
+                    - cell "23CSE111 (P) A Abirami K. IT Lab 3" [ref=e841]:
+                      - generic [ref=e843]:
+                        - paragraph [ref=e844]: 23CSE111 (P)
+                        - paragraph [ref=e845]: A
+                        - paragraph [ref=e846]: Abirami K.
+                        - paragraph [ref=e847]: IT Lab 3
+                  - row "15:45 - 16:35 23PHY115 A No Faculty Required C304 23CSE113 (P) A Abirami K. IT Lab 3 23MAT117 A No Faculty Required F403 23CSE111 (P) A Abirami K. IT Lab 3" [ref=e848]:
+                    - rowheader "15:45 - 16:35" [ref=e849]:
+                      - paragraph [ref=e850]: 15:45 - 16:35
+                    - cell "23PHY115 A No Faculty Required C304" [ref=e851]:
+                      - generic [ref=e853]:
+                        - paragraph [ref=e854]: 23PHY115
+                        - paragraph [ref=e855]: A
+                        - paragraph [ref=e856]: No Faculty Required
+                        - paragraph [ref=e857]: C304
+                    - cell "23CSE113 (P) A Abirami K. IT Lab 3" [ref=e858]:
+                      - generic [ref=e860]:
+                        - paragraph [ref=e861]: 23CSE113 (P)
+                        - paragraph [ref=e862]: A
+                        - paragraph [ref=e863]: Abirami K.
+                        - paragraph [ref=e864]: IT Lab 3
+                    - cell [ref=e865]
+                    - cell "23MAT117 A No Faculty Required F403" [ref=e867]:
+                      - generic [ref=e869]:
+                        - paragraph [ref=e870]: 23MAT117
+                        - paragraph [ref=e871]: A
+                        - paragraph [ref=e872]: No Faculty Required
+                        - paragraph [ref=e873]: F403
+                    - cell "23CSE111 (P) A Abirami K. IT Lab 3" [ref=e874]:
+                      - generic [ref=e876]:
+                        - paragraph [ref=e877]: 23CSE111 (P)
+                        - paragraph [ref=e878]: A
+                        - paragraph [ref=e879]: Abirami K.
+                        - paragraph [ref=e880]: IT Lab 3
+              - generic [ref=e881]:
+                - generic [ref=e882]: Theory / Tutorial (T)
+                - generic [ref=e884]: Lab
+                - generic [ref=e886]: Elective
+                - generic [ref=e888]: Block
+                - generic [ref=e890]: Break
+                - generic [ref=e892]: Lunch
+  - button "Open Next.js Dev Tools" [ref=e899] [cursor=pointer]:
+    - img [ref=e900]
+  - alert [ref=e903]
+  - generic [ref=e904]: "60"
+```

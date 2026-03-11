@@ -1,5 +1,31 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
+function resolveApiBaseCandidates(): string[] { 
+  const candidates = new Set<string>([API_BASE_URL]); 
+  if (typeof window !== "undefined") { 
+    const host = window.location.hostname; 
+    if (host) { 
+      candidates.add(`http://${host}:8000`); 
+    } 
+    candidates.add("http://localhost:8000"); 
+    candidates.add("http://127.0.0.1:8000"); 
+  } 
+  return Array.from(candidates); 
+} 
+
+async function fetchWithApiFallback(path: string, init?: RequestInit): Promise<Response> { 
+  const candidates = resolveApiBaseCandidates(); 
+  let lastError: Error | null = null; 
+  for (const base of candidates) { 
+    try { 
+      return await fetch(`${base}${path}`, init); 
+    } catch (err) { 
+      lastError = err instanceof Error ? err : new Error("Network error"); 
+    } 
+  } 
+  throw lastError ?? new Error("Unable to reach backend API"); 
+}
+
 function getAuthHeaders(): HeadersInit {
   if (typeof window === "undefined") {
     return {};
@@ -80,14 +106,14 @@ export interface ProgramConstraintReport {
 }
 
 export async function listSemesterConstraints(): Promise<SemesterConstraint[]> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/semesters`, {
+  const response = await fetchWithApiFallback(`/api/constraints/semesters`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<SemesterConstraint[]>(response, "Unable to load semester constraints");
 }
 
 export async function getSemesterConstraint(termNumber: number): Promise<SemesterConstraint> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/semesters/${termNumber}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/semesters/${termNumber}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<SemesterConstraint>(response, "Unable to load semester constraint");
@@ -97,7 +123,7 @@ export async function upsertSemesterConstraint(
   termNumber: number,
   payload: SemesterConstraintUpsert,
 ): Promise<SemesterConstraint> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/semesters/${termNumber}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/semesters/${termNumber}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -106,7 +132,7 @@ export async function upsertSemesterConstraint(
 }
 
 export async function deleteSemesterConstraint(termNumber: number): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/semesters/${termNumber}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/semesters/${termNumber}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -116,14 +142,14 @@ export async function deleteSemesterConstraint(termNumber: number): Promise<void
 }
 
 export async function listProgramConstraints(): Promise<ProgramConstraint[]> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/programs`, {
+  const response = await fetchWithApiFallback(`/api/constraints/programs`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramConstraint[]>(response, "Unable to load program constraints");
 }
 
 export async function getProgramConstraint(programId: string): Promise<ProgramConstraint> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/programs/${programId}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/programs/${programId}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramConstraint>(response, "Unable to load program constraints");
@@ -133,7 +159,7 @@ export async function upsertProgramConstraint(
   programId: string,
   payload: ProgramConstraintUpsert,
 ): Promise<ProgramConstraint> {
-  const response = await fetch(`${API_BASE_URL}/api/constraints/programs/${programId}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/programs/${programId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -146,7 +172,7 @@ export async function getProgramConstraintReport(
   termNumber?: number,
 ): Promise<ProgramConstraintReport> {
   const query = typeof termNumber === "number" ? `?termNumber=${termNumber}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/constraints/programs/${programId}/report${query}`, {
+  const response = await fetchWithApiFallback(`/api/constraints/programs/${programId}/report${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramConstraintReport>(response, "Unable to load constraint report");

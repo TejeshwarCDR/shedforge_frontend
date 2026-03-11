@@ -1,0 +1,56 @@
+<testsuites id="" name="" tests="5" failures="1" skipped="0" errors="0" time="159.222856">
+<testsuite name="accessibility.spec.ts" timestamp="2026-03-11T02:59:52.093Z" hostname="chromium" tests="1" failures="1" skipped="0" time="53.546" errors="0">
+<testcase name="Accessibility smoke › dashboard and schedule have no critical/serious violations" classname="accessibility.spec.ts" time="53.546">
+<failure message="accessibility.spec.ts:7:7 dashboard and schedule have no critical/serious violations" type="FAILURE">
+<![CDATA[  [chromium] › accessibility.spec.ts:7:7 › Accessibility smoke › dashboard and schedule have no critical/serious violations 
+
+    AssertionError: 3 accessibility violations were detected
+
+    3 !== 0
+
+        at testResultDependsOnViolations (/Users/tejeshwarcdr/Documents/Documents - Tejeshwar’s MacBook Pro/ShedForge/ShedForge-split-deploy/frontend/node_modules/.pnpm/axe-playwright@2.2.2_playwright@1.58.2/node_modules/axe-playwright/dist/utils.js:16:26)
+        at /Users/tejeshwarcdr/Documents/Documents - Tejeshwar’s MacBook Pro/ShedForge/ShedForge-split-deploy/frontend/node_modules/.pnpm/axe-playwright@2.2.2_playwright@1.58.2/node_modules/axe-playwright/dist/index.js:143:51
+        at fulfilled (/Users/tejeshwarcdr/Documents/Documents - Tejeshwar’s MacBook Pro/ShedForge/ShedForge-split-deploy/frontend/node_modules/.pnpm/axe-playwright@2.2.2_playwright@1.58.2/node_modules/axe-playwright/dist/index.js:28:58)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../playwright-report/test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../playwright-report/test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../playwright-report/test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[┌─────────┬─────────────────────────┬────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬───────┐
+│ (index) │ id                      │ impact     │ description                                                                                                      │ nodes │
+├─────────┼─────────────────────────┼────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────┤
+│ 0       │ [32m'aria-progressbar-name'[39m │ [32m'serious'[39m  │ [32m'Ensure every ARIA progressbar node has an accessible name'[39m                                                      │ [33m4[39m     │
+│ 1       │ [32m'button-name'[39m           │ [32m'critical'[39m │ [32m'Ensure buttons have discernible text'[39m                                                                           │ [33m3[39m     │
+│ 2       │ [32m'color-contrast'[39m        │ [32m'serious'[39m  │ [32m'Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds'[39m │ [33m11[39m    │
+└─────────┴─────────────────────────┴────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴───────┘
+
+[[ATTACHMENT|../test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/accessibility-Accessibilit-4a7f9-critical-serious-violations-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="role-workflows.spec.ts" timestamp="2026-03-11T02:59:52.093Z" hostname="chromium" tests="3" failures="0" skipped="0" time="157.619" errors="0">
+<testcase name="Role workflows › admin can open dashboard and schedule workspace" classname="role-workflows.spec.ts" time="68.316">
+</testcase>
+<testcase name="Role workflows › faculty can open dashboard and my schedule" classname="role-workflows.spec.ts" time="46.667">
+</testcase>
+<testcase name="Role workflows › student can open dashboard and my timetable" classname="role-workflows.spec.ts" time="42.636">
+</testcase>
+</testsuite>
+<testsuite name="visual-regression.spec.ts" timestamp="2026-03-11T02:59:52.093Z" hostname="chromium" tests="1" failures="0" skipped="0" time="73.592" errors="0">
+<testcase name="Visual baseline capture › capture dashboard, schedule grid, and conflicts panel" classname="visual-regression.spec.ts" time="73.592">
+</testcase>
+</testsuite>
+</testsuites>

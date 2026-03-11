@@ -168,9 +168,13 @@ function metricSummary(metrics: Record<string, unknown>): string | null {
   if (typeof term === "number" && Number.isFinite(term)) {
     parts.push(`Semester ${term}`);
   }
+  const hardPenalty = metrics.best_hard_penalty;
+  if (typeof hardPenalty === "number" && Number.isFinite(hardPenalty)) {
+    parts.push(`Hard penalty ${hardPenalty}`);
+  }
   const bestHard = metrics.best_hard_conflicts;
   if (typeof bestHard === "number" && Number.isFinite(bestHard)) {
-    parts.push(`Hard conflicts ${bestHard}`);
+    parts.push(`Remaining conflicts ${bestHard}`);
   }
   const alternatives = metrics.alternatives;
   if (typeof alternatives === "number" && Number.isFinite(alternatives)) {
@@ -223,13 +227,20 @@ function conflictTitle(conflictType: string): string {
     case "room_capacity":
     case "capacity":
       return "Room capacity mismatch";
+    case "room-type":
     case "room_type":
       return "Room type mismatch";
     case "faculty_availability":
     case "availability":
       return "Faculty availability mismatch";
+    case "working-hours":
+      return "Working hours mismatch";
+    case "course-duration":
     case "course_slot_coverage":
       return "Course hour mismatch";
+    case "workload-overflow":
+      return "Faculty overload";
+    case "practical-block":
     case "practical_contiguous":
       return "Practical block continuity";
     case "course-faculty-inconsistency":
@@ -267,10 +278,17 @@ function conflictDescription(conflict: Conflict): string {
     case "faculty_availability":
     case "availability":
       return "A class is outside the faculty member's availability window.";
+    case "working-hours":
+      return "A class is outside configured working hours or does not align to allowed teaching blocks.";
     case "room_type":
+    case "room-type":
       return "Assigned room type does not match the course requirement.";
+    case "course-duration":
     case "course_slot_coverage":
       return "Scheduled weekly slots do not match configured LTP requirements.";
+    case "workload-overflow":
+      return "This faculty member is assigned beyond the configured weekly teaching limit.";
+    case "practical-block":
     case "practical_contiguous":
       return "Practical periods for this course are fragmented and must be contiguous.";
     default:
@@ -317,8 +335,8 @@ function buildConflictSuggestions(conflict: Conflict, payload: OfficialTimetable
   };
 
   const roomData = payload.roomData;
-  const currentRoom = roomData.find((room) => room.id === targetSlot.roomId);
   const studentCount = targetSlot.studentCount ?? 0;
+  const targetCourse = payload.courseData.find((course) => course.id === targetSlot.courseId);
 
   const buildRoomCandidates = () => {
     const blockedRoomIds = new Set(overlapSlots.map((slot) => slot.roomId));
@@ -327,8 +345,15 @@ function buildConflictSuggestions(conflict: Conflict, payload: OfficialTimetable
     if (type === "room_capacity" || type === "capacity") {
       candidates = candidates.filter((room) => room.capacity >= studentCount);
     }
-    if (type === "room_type" && currentRoom?.type) {
-      candidates = candidates.filter((room) => room.type === currentRoom.type);
+    if (type === "room_type" || type === "room-type") {
+      const targetTheoryHours = targetCourse?.theoryHours ?? 0;
+      const targetTutorialHours = targetCourse?.tutorialHours ?? 0;
+      const targetLabHours = targetCourse?.labHours ?? 0;
+      const requiresLab =
+        targetSlot.sessionType === "lab" ||
+        (targetSlot.sessionType == null &&
+          (targetCourse?.type === "lab" || (targetLabHours > 0 && targetTheoryHours + targetTutorialHours <= 0)));
+      candidates = candidates.filter((room) => (requiresLab ? room.type === "lab" : room.type !== "lab"));
     }
 
     for (const room of candidates.slice(0, 5)) {
@@ -434,7 +459,15 @@ function buildConflictSuggestions(conflict: Conflict, payload: OfficialTimetable
   if (type.includes("faculty")) {
     buildFacultyCandidates();
   }
-  if (type.includes("section") || type.includes("elective") || type.includes("coverage") || type.includes("practical")) {
+  if (
+    type.includes("section") ||
+    type.includes("elective") ||
+    type.includes("coverage") ||
+    type.includes("practical") ||
+    type.includes("working-hours") ||
+    type.includes("duration") ||
+    type.includes("overflow")
+  ) {
     buildMoveCandidates();
   }
 
@@ -1794,18 +1827,6 @@ export default function GeneratorPage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Conflicts Manager Moved</CardTitle>
-          <CardDescription>
-            Conflict review and resolution now runs from the Schedule workspace so it always uses the active saved timetable payload.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
-          <p>Open the Schedule page to view unresolved, auto-resolved, and manually resolved conflicts with full descriptions.</p>
-          <p>Use Re-verify there after each run to refresh conflict status from the backend review engine.</p>
-        </CardContent>
-      </Card>
     </div>
   );
 }

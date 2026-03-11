@@ -74,14 +74,14 @@ export type ProgramCreate = Omit<Program, "id">;
 export type ProgramUpdate = Partial<ProgramCreate>;
 
 export async function listPrograms(): Promise<Program[]> {
-  const response = await fetch(`${API_BASE_URL}/api/programs`, {
+  const response = await fetchWithApiFallback("/api/programs", {
     headers: getAuthHeaders(),
   });
   return handleResponse<Program[]>(response, "Unable to load programs");
 }
 
 export async function createProgram(payload: ProgramCreate): Promise<Program> {
-  const response = await fetch(`${API_BASE_URL}/api/programs`, {
+  const response = await fetchWithApiFallback(`/api/programs`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -90,7 +90,7 @@ export async function createProgram(payload: ProgramCreate): Promise<Program> {
 }
 
 export async function deleteProgram(programId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -100,7 +100,7 @@ export async function deleteProgram(programId: string): Promise<void> {
 }
 
 export async function updateProgram(programId: string, payload: ProgramUpdate): Promise<Program> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -118,14 +118,14 @@ export interface ProgramTerm {
 export type ProgramTermCreate = Omit<ProgramTerm, "id">;
 
 export async function listProgramTerms(programId: string): Promise<ProgramTerm[]> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/terms`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/terms`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramTerm[]>(response, "Unable to load program terms");
 }
 
 export async function createProgramTerm(programId: string, payload: ProgramTermCreate): Promise<ProgramTerm> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/terms`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/terms`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -134,7 +134,7 @@ export async function createProgramTerm(programId: string, payload: ProgramTermC
 }
 
 export async function deleteProgramTerm(programId: string, termId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/terms/${termId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/terms/${termId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -153,7 +153,7 @@ export interface ProgramSection {
 export type ProgramSectionCreate = Omit<ProgramSection, "id">;
 
 export async function listProgramSections(programId: string): Promise<ProgramSection[]> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/sections`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/sections`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramSection[]>(response, "Unable to load program sections");
@@ -163,7 +163,7 @@ export async function createProgramSection(
   programId: string,
   payload: ProgramSectionCreate,
 ): Promise<ProgramSection> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/sections`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/sections`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -172,7 +172,7 @@ export async function createProgramSection(
 }
 
 export async function deleteProgramSection(programId: string, sectionId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/sections/${sectionId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/sections/${sectionId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -198,7 +198,7 @@ export type ProgramCourseCreate = Omit<ProgramCourse, "id" | "lab_batch_count" |
 };
 
 export async function listProgramCourses(programId: string): Promise<ProgramCourse[]> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/courses`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/courses`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramCourse[]>(response, "Unable to load program courses");
@@ -214,7 +214,7 @@ export async function createProgramCourse(
     allow_parallel_batches: payload.allow_parallel_batches ?? true,
     prerequisite_course_ids: payload.prerequisite_course_ids ?? [],
   };
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/courses`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/courses`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(body),
@@ -223,7 +223,7 @@ export async function createProgramCourse(
 }
 
 export async function deleteProgramCourse(programId: string, programCourseId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/courses/${programCourseId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/courses/${programCourseId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -253,7 +253,7 @@ export async function listProgramElectiveGroups(
   termNumber?: number,
 ): Promise<ProgramElectiveGroup[]> {
   const query = typeof termNumber === "number" ? `?term_number=${termNumber}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/elective-groups${query}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/elective-groups${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramElectiveGroup[]>(response, "Unable to load elective groups");
@@ -263,7 +263,7 @@ export async function createProgramElectiveGroup(
   programId: string,
   payload: ProgramElectiveGroupCreate,
 ): Promise<ProgramElectiveGroup> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/elective-groups`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/elective-groups`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify({
@@ -279,7 +279,7 @@ export async function updateProgramElectiveGroup(
   groupId: string,
   payload: ProgramElectiveGroupUpdate,
 ): Promise<ProgramElectiveGroup> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/elective-groups/${groupId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/elective-groups/${groupId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify({
@@ -291,7 +291,7 @@ export async function updateProgramElectiveGroup(
 }
 
 export async function deleteProgramElectiveGroup(programId: string, groupId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/elective-groups/${groupId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/elective-groups/${groupId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -316,7 +316,7 @@ export async function listProgramSharedLectureGroups(
   termNumber?: number,
 ): Promise<ProgramSharedLectureGroup[]> {
   const query = typeof termNumber === "number" ? `?term_number=${termNumber}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/shared-lecture-groups${query}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/shared-lecture-groups${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ProgramSharedLectureGroup[]>(response, "Unable to load shared lecture groups");
@@ -326,7 +326,7 @@ export async function createProgramSharedLectureGroup(
   programId: string,
   payload: ProgramSharedLectureGroupCreate,
 ): Promise<ProgramSharedLectureGroup> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/shared-lecture-groups`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/shared-lecture-groups`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -339,7 +339,7 @@ export async function updateProgramSharedLectureGroup(
   groupId: string,
   payload: ProgramSharedLectureGroupUpdate,
 ): Promise<ProgramSharedLectureGroup> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/shared-lecture-groups/${groupId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/shared-lecture-groups/${groupId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -348,7 +348,7 @@ export async function updateProgramSharedLectureGroup(
 }
 
 export async function deleteProgramSharedLectureGroup(programId: string, groupId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/programs/${programId}/shared-lecture-groups/${groupId}`, {
+  const response = await fetchWithApiFallback(`/api/programs/${programId}/shared-lecture-groups/${groupId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -395,7 +395,7 @@ export async function listCourses(programId?: string): Promise<Course[]> {
 }
 
 export async function createCourse(payload: CourseCreate): Promise<Course> {
-  const response = await fetch(`${API_BASE_URL}/api/courses/`, {
+  const response = await fetchWithApiFallback(`/api/courses/`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -404,7 +404,7 @@ export async function createCourse(payload: CourseCreate): Promise<Course> {
 }
 
 export async function deleteCourse(courseId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/courses/${courseId}`, {
+  const response = await fetchWithApiFallback(`/api/courses/${courseId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -414,7 +414,7 @@ export async function deleteCourse(courseId: string): Promise<void> {
 }
 
 export async function updateCourse(courseId: string, payload: CourseUpdate): Promise<Course> {
-  const response = await fetch(`${API_BASE_URL}/api/courses/${courseId}`, {
+  const response = await fetchWithApiFallback(`/api/courses/${courseId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -444,14 +444,14 @@ export type RoomUpdate = Partial<RoomCreate>;
 
 export async function listRooms(programId?: string): Promise<Room[]> {
   const query = programId ? `?program_id=${encodeURIComponent(programId)}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/rooms${query}`, {
+  const response = await fetchWithApiFallback(`/api/rooms${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<Room[]>(response, "Unable to load rooms");
 }
 
 export async function createRoom(payload: RoomCreate): Promise<Room> {
-  const response = await fetch(`${API_BASE_URL}/api/rooms`, {
+  const response = await fetchWithApiFallback(`/api/rooms`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify({
@@ -463,7 +463,7 @@ export async function createRoom(payload: RoomCreate): Promise<Room> {
 }
 
 export async function deleteRoom(roomId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/rooms/${roomId}`, {
+  const response = await fetchWithApiFallback(`/api/rooms/${roomId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -473,7 +473,7 @@ export async function deleteRoom(roomId: string): Promise<void> {
 }
 
 export async function updateRoom(roomId: string, payload: RoomUpdate): Promise<Room> {
-  const response = await fetch(`${API_BASE_URL}/api/rooms/${roomId}`, {
+  const response = await fetchWithApiFallback(`/api/rooms/${roomId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -520,21 +520,21 @@ export type FacultyUpdate = Partial<Omit<Faculty, "id">>;
 
 export async function listFaculty(programId?: string): Promise<Faculty[]> {
   const query = programId ? `?program_id=${encodeURIComponent(programId)}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/faculty${query}`, {
+  const response = await fetchWithApiFallback(`/api/faculty${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<Faculty[]>(response, "Unable to load faculty");
 }
 
 export async function getMyFacultyProfile(): Promise<Faculty> {
-  const response = await fetch(`${API_BASE_URL}/api/faculty/me`, {
+  const response = await fetchWithApiFallback(`/api/faculty/me`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<Faculty>(response, "Unable to load faculty profile");
 }
 
 export async function createFaculty(payload: FacultyCreate): Promise<Faculty> {
-  const response = await fetch(`${API_BASE_URL}/api/faculty`, {
+  const response = await fetchWithApiFallback(`/api/faculty`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify({
@@ -553,7 +553,7 @@ export async function createFaculty(payload: FacultyCreate): Promise<Faculty> {
 }
 
 export async function deleteFaculty(facultyId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/faculty/${facultyId}`, {
+  const response = await fetchWithApiFallback(`/api/faculty/${facultyId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -563,7 +563,7 @@ export async function deleteFaculty(facultyId: string): Promise<void> {
 }
 
 export async function updateFaculty(facultyId: string, payload: FacultyUpdate): Promise<Faculty> {
-  const response = await fetch(`${API_BASE_URL}/api/faculty/${facultyId}`, {
+  const response = await fetchWithApiFallback(`/api/faculty/${facultyId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -587,7 +587,7 @@ export interface StudentUser {
 
 export async function listStudents(programId?: string): Promise<StudentUser[]> {
   const query = programId ? `?program_id=${encodeURIComponent(programId)}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/students${query}`, {
+  const response = await fetchWithApiFallback(`/api/students${query}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<StudentUser[]>(response, "Unable to load students");

@@ -69,12 +69,7 @@ interface RegisterPayload extends LoginCredentials {
 interface AuthContextType {
     user: User | null;
     login: (credentials: LoginCredentials) => Promise<void>;
-    requestLoginOtp: (credentials: LoginCredentials) => Promise<LoginOtpChallenge>;
-    verifyLoginOtp: (challengeId: string, otpCode: string) => Promise<void>;
     register: (payload: RegisterPayload) => Promise<void>;
-    requestPasswordReset: (email: string) => Promise<{ resetToken?: string }>;
-    confirmPasswordReset: (token: string, newPassword: string) => Promise<void>;
-    changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
     logout: () => Promise<void>;
     isAuthenticated: boolean;
     isLoading: boolean;
@@ -244,23 +239,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await authenticate(credentials);
     };
 
-    const requestLoginOtp = async ({ role, email, password }: LoginCredentials): Promise<LoginOtpChallenge> => {
-        await authenticate({ role, email, password });
-        return {
-            challenge_id: "otp-disabled",
-            email,
-            expires_in_seconds: 0,
-            message: "OTP is disabled in this environment. Signed in directly.",
-            otp_hint: null,
-        };
-    };
-
-    const verifyLoginOtp = async (challengeId: string, otpCode: string) => {
-        void challengeId;
-        void otpCode;
-        throw new Error("OTP verification is disabled in this environment. Use email and password sign-in.");
-    };
-
     const register = async ({
         name,
         email,
@@ -296,73 +274,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    const requestPasswordReset = async (email: string) => {
-        const response = await fetch(`${API_BASE_URL}/api/auth/password/forgot`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email }),
-        });
-
-        if (!response.ok) {
-            let detail = "Unable to request password reset";
-            try {
-                const data = await response.json();
-                detail = data?.detail ?? detail;
-            } catch {
-                // ignore response parsing errors
-            }
-            throw new Error(detail);
-        }
-
-        const data = await response.json();
-        return { resetToken: data?.reset_token };
-    };
-
-    const confirmPasswordReset = async (token: string, newPassword: string) => {
-        const response = await fetch(`${API_BASE_URL}/api/auth/password/reset`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token, new_password: newPassword }),
-        });
-
-        if (!response.ok) {
-            let detail = "Unable to reset password";
-            try {
-                const data = await response.json();
-                detail = data?.detail ?? detail;
-            } catch {
-                // ignore response parsing errors
-            }
-            throw new Error(detail);
-        }
-    };
-
-    const changePassword = async (currentPassword: string, newPassword: string) => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            throw new Error("Not authenticated");
-        }
-
-        const response = await fetch(`${API_BASE_URL}/api/auth/password/change`, {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
-        });
-
-        if (!response.ok) {
-            let detail = "Unable to change password";
-            try {
-                const data = await response.json();
-                detail = data?.detail ?? detail;
-            } catch {
-                // ignore response parsing errors
-            }
-            throw new Error(detail);
-        }
-    };
 
     const logout = async () => {
         const token = localStorage.getItem("token");
@@ -385,12 +296,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             value={{
                 user,
                 login,
-                requestLoginOtp,
-                verifyLoginOtp,
                 register,
-                requestPasswordReset,
-                confirmPasswordReset,
-                changePassword,
                 logout,
                 isAuthenticated: !!user,
                 isLoading,

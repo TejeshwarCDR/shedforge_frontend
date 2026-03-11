@@ -51,6 +51,33 @@ export interface GeneratedDraftSnapshot {
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+
+function resolveApiBaseCandidates(): string[] {
+  const candidates = new Set<string>([API_BASE_URL]);
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host) {
+      candidates.add(`http://${host}:8000`);
+    }
+    candidates.add("http://localhost:8000");
+    candidates.add("http://127.0.0.1:8000");
+  }
+  return Array.from(candidates);
+}
+
+async function fetchWithApiFallback(path: string, init?: RequestInit): Promise<Response> {
+  const candidates = resolveApiBaseCandidates();
+  let lastError: Error | null = null;
+  for (const base of candidates) {
+    try {
+      return await fetch(`${base}${path}`, init);
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error("Network error");
+    }
+  }
+  throw lastError ?? new Error("Unable to reach backend API");
+}
+
 export const TIMETABLE_UPDATED_EVENT = "shedforge:timetable-updated";
 export const TIMETABLE_UPDATED_STORAGE_KEY = "shedforge.timetable.updated_at";
 
@@ -222,7 +249,7 @@ export async function fetchOfficialTimetable(): Promise<OfficialTimetablePayload
     return null;
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/official`, {
+  const response = await fetchWithApiFallback(`/api/timetable/official`, {
     headers,
   });
 
@@ -243,7 +270,7 @@ export async function fetchFullOfficialTimetable(): Promise<OfficialTimetablePay
     return null;
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/official/full`, {
+  const response = await fetchWithApiFallback(`/api/timetable/official/full`, {
     headers,
   });
 
@@ -309,7 +336,7 @@ export async function listTimetableVersions(): Promise<TimetableVersion[]> {
   if (!headers) {
     return [];
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/versions`, {
+  const response = await fetchWithApiFallback(`/api/timetable/versions`, {
     headers,
   });
   if (!response.ok) {
@@ -323,7 +350,7 @@ export async function fetchTimetableVersionPayload(versionId: string): Promise<O
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/versions/${encodeURIComponent(versionId)}/payload`, {
+  const response = await fetchWithApiFallback(`/api/timetable/versions/${encodeURIComponent(versionId)}/payload`, {
     headers,
   });
   if (!response.ok) {
@@ -572,7 +599,7 @@ export async function fetchTimetableTrends(): Promise<TimetableTrendPoint[]> {
   if (!headers) {
     return [];
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/trends`, {
+  const response = await fetchWithApiFallback(`/api/timetable/trends`, {
     headers,
   });
   if (!response.ok) {
@@ -587,7 +614,7 @@ export async function fetchTimetableConflicts(): Promise<ConflictReport> {
     return { conflicts: [], suggested_resolutions: [] };
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/conflicts`, {
+  const response = await fetchWithApiFallback(`/api/timetable/conflicts`, {
     headers,
   });
   if (response.status === 404) {
@@ -614,7 +641,7 @@ export async function analyzeTimetableConflicts(payload: OfficialTimetablePayloa
     return { conflicts: [], suggested_resolutions: [] };
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/conflicts/analyze`, {
+  const response = await fetchWithApiFallback(`/api/timetable/conflicts/analyze`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -643,7 +670,7 @@ export async function reviewTimetableConflicts(
     throw new Error("Not authenticated");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/conflicts/review`, {
+  const response = await fetchWithApiFallback(`/api/timetable/conflicts/review`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify(payload ? { payload } : {}),
@@ -672,7 +699,7 @@ export async function resolveAllTimetableConflicts(
     throw new Error("Not authenticated");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/conflicts/resolve-all`, {
+  const response = await fetchWithApiFallback(`/api/timetable/conflicts/resolve-all`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify(input ?? {}),
@@ -704,7 +731,7 @@ export async function resolveConflict(
     throw new Error("Not authenticated");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/conflicts/resolve`, {
+  const response = await fetchWithApiFallback(`/api/conflicts/resolve`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({ payload, action }),
@@ -736,7 +763,7 @@ export async function decideTimetableConflict(
     throw new Error("Not authenticated");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/conflicts/${encodeURIComponent(conflictId)}/decision`, {
+  const response = await fetchWithApiFallback(`/api/timetable/conflicts/${encodeURIComponent(conflictId)}/decision`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({ decision, note }),
@@ -766,7 +793,7 @@ export async function fetchTimetableAnalytics(): Promise<TimetableAnalyticsPaylo
     return null;
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/timetable/analytics`, {
+  const response = await fetchWithApiFallback(`/api/timetable/analytics`, {
     headers,
   });
 
@@ -787,7 +814,7 @@ export async function publishOfflineTimetable(filters?: OfflinePublishFilters): 
     throw new Error("Not authenticated");
   }
   const body = filters ? { filters } : {};
-  const response = await fetch(`${API_BASE_URL}/api/timetable/publish-offline`, {
+  const response = await fetchWithApiFallback(`/api/timetable/publish-offline`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -810,7 +837,7 @@ export async function publishOfflineTimetableAll(): Promise<OfflinePublishResult
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/publish-offline/all`, {
+  const response = await fetchWithApiFallback(`/api/timetable/publish-offline/all`, {
     method: "POST",
     headers,
   });
@@ -832,7 +859,7 @@ export async function publishTimetableDistribution(): Promise<OfflinePublishResu
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/publish-distribution`, {
+  const response = await fetchWithApiFallback(`/api/timetable/publish-distribution`, {
     method: "POST",
     headers,
   });
@@ -877,7 +904,7 @@ export async function listTimetableChangeRequests(
     search.set("mine", "true");
   }
   const query = search.toString();
-  const response = await fetch(`${API_BASE_URL}/api/timetable/change-requests${query ? `?${query}` : ""}`, {
+  const response = await fetchWithApiFallback(`/api/timetable/change-requests${query ? `?${query}` : ""}`, {
     headers,
   });
   if (!response.ok) {
@@ -900,7 +927,7 @@ export async function proposeTimetableChangeRequest(
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/change-requests`, {
+  const response = await fetchWithApiFallback(`/api/timetable/change-requests`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -927,7 +954,7 @@ export async function decideTimetableChangeRequest(
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/change-requests/${encodeURIComponent(requestId)}/decision`, {
+  const response = await fetchWithApiFallback(`/api/timetable/change-requests/${encodeURIComponent(requestId)}/decision`, {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({ decision, note }),
@@ -952,7 +979,7 @@ export async function fetchOfficialFacultyMappings(): Promise<FacultyCourseSecti
   if (!headers) {
     throw new Error("Not authenticated");
   }
-  const response = await fetch(`${API_BASE_URL}/api/timetable/official/faculty-mapping`, {
+  const response = await fetchWithApiFallback(`/api/timetable/official/faculty-mapping`, {
     headers,
   });
   if (!response.ok) {

@@ -1,5 +1,31 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
+function resolveApiBaseCandidates(): string[] { 
+  const candidates = new Set<string>([API_BASE_URL]); 
+  if (typeof window !== "undefined") { 
+    const host = window.location.hostname; 
+    if (host) { 
+      candidates.add(`http://${host}:8000`); 
+    } 
+    candidates.add("http://localhost:8000"); 
+    candidates.add("http://127.0.0.1:8000"); 
+  } 
+  return Array.from(candidates); 
+} 
+
+async function fetchWithApiFallback(path: string, init?: RequestInit): Promise<Response> { 
+  const candidates = resolveApiBaseCandidates(); 
+  let lastError: Error | null = null; 
+  for (const base of candidates) { 
+    try { 
+      return await fetch(`${base}${path}`, init); 
+    } catch (err) { 
+      lastError = err instanceof Error ? err : new Error("Network error"); 
+    } 
+  } 
+  throw lastError ?? new Error("Unable to reach backend API"); 
+}
+
 function getAuthHeaders(): HeadersInit {
   if (typeof window === "undefined") {
     return {};
@@ -64,14 +90,14 @@ export async function listIssues(params: { status?: IssueStatus; category?: Issu
   if (params.status) query.set("status", params.status);
   if (params.category) query.set("category", params.category);
   const suffix = query.toString() ? `?${query.toString()}` : "";
-  const response = await fetch(`${API_BASE_URL}/api/issues${suffix}`, {
+  const response = await fetchWithApiFallback(`/api/issues${suffix}`, {
     headers: getAuthHeaders(),
   });
   return parseOrThrow<Issue[]>(response, "Unable to load issues");
 }
 
 export async function getIssue(issueId: string): Promise<IssueDetail> {
-  const response = await fetch(`${API_BASE_URL}/api/issues/${issueId}`, {
+  const response = await fetchWithApiFallback(`/api/issues/${issueId}`, {
     headers: getAuthHeaders(),
   });
   return parseOrThrow<IssueDetail>(response, "Unable to load issue thread");
@@ -82,7 +108,7 @@ export async function createIssue(payload: {
   affected_slot_id?: string;
   description: string;
 }): Promise<Issue> {
-  const response = await fetch(`${API_BASE_URL}/api/issues`, {
+  const response = await fetchWithApiFallback(`/api/issues`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -94,7 +120,7 @@ export async function updateIssue(
   issueId: string,
   payload: { status?: IssueStatus; resolution_notes?: string | null; assigned_to_id?: string },
 ): Promise<Issue> {
-  const response = await fetch(`${API_BASE_URL}/api/issues/${issueId}`, {
+  const response = await fetchWithApiFallback(`/api/issues/${issueId}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -103,7 +129,7 @@ export async function updateIssue(
 }
 
 export async function addIssueMessage(issueId: string, payload: { message: string }): Promise<IssueMessage> {
-  const response = await fetch(`${API_BASE_URL}/api/issues/${issueId}/messages`, {
+  const response = await fetchWithApiFallback(`/api/issues/${issueId}/messages`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),

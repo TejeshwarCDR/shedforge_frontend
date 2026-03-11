@@ -1279,19 +1279,7 @@ export default function CoursesPage() {
                 </Card>
             </div>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-lg">Elective Operations Moved</CardTitle>
-                    <CardDescription>
-                        Elective creation, post-scheduling allotment, and pending elective assignment are now managed from the dedicated Elective page.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                        Open <span className="font-medium text-foreground">Electives</span> from the left sidebar to add elective options and run faculty/classroom assignment on fixed slots after scheduling.
-                    </p>
-                </CardContent>
-            </Card>
+
 
             <Card>
                 <CardHeader>

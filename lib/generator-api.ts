@@ -2,6 +2,32 @@ import type { OfficialTimetablePayload } from "@/lib/timetable-api";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
+function resolveApiBaseCandidates(): string[] { 
+  const candidates = new Set<string>([API_BASE_URL]); 
+  if (typeof window !== "undefined") { 
+    const host = window.location.hostname; 
+    if (host) { 
+      candidates.add(`http://${host}:8000`); 
+    } 
+    candidates.add("http://localhost:8000"); 
+    candidates.add("http://127.0.0.1:8000"); 
+  } 
+  return Array.from(candidates); 
+} 
+
+async function fetchWithApiFallback(path: string, init?: RequestInit): Promise<Response> { 
+  const candidates = resolveApiBaseCandidates(); 
+  let lastError: Error | null = null; 
+  for (const base of candidates) { 
+    try { 
+      return await fetch(`${base}${path}`, init); 
+    } catch (err) { 
+      lastError = err instanceof Error ? err : new Error("Network error"); 
+    } 
+  } 
+  throw lastError ?? new Error("Unable to reach backend API"); 
+}
+
 function getAuthHeaders(): HeadersInit {
   if (typeof window === "undefined") {
     return {};
@@ -276,14 +302,14 @@ export interface SlotLock {
 export type SlotLockCreate = Omit<SlotLock, "id" | "created_by_id">;
 
 export async function fetchGenerationSettings(): Promise<GenerationSettings> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generation-settings`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generation-settings`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<GenerationSettings>(response, "Unable to load generation settings");
 }
 
 export async function updateGenerationSettings(payload: Omit<GenerationSettings, "id">): Promise<GenerationSettings> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generation-settings`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generation-settings`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -292,7 +318,7 @@ export async function updateGenerationSettings(payload: Omit<GenerationSettings,
 }
 
 export async function generateTimetable(payload: GenerateTimetableRequest): Promise<GenerateTimetableResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generate`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -303,7 +329,7 @@ export async function generateTimetable(payload: GenerateTimetableRequest): Prom
 export async function generateTimetableCycle(
   payload: GenerateTimetableCycleRequest,
 ): Promise<GenerateTimetableCycleResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generate-cycle`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generate-cycle`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -312,7 +338,7 @@ export async function generateTimetableCycle(
 }
 
 export async function startLiveTimetableGeneration(payload: GenerateTimetableRequest): Promise<GenerationJobAccepted> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generate/live`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generate/live`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -323,7 +349,7 @@ export async function startLiveTimetableGeneration(payload: GenerateTimetableReq
 export async function startLiveTimetableCycleGeneration(
   payload: GenerateTimetableCycleRequest,
 ): Promise<GenerationJobAccepted> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/generate-cycle/live`, {
+  const response = await fetchWithApiFallback(`/api/timetable/generate-cycle/live`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -354,7 +380,7 @@ export async function listReevaluationEvents(
   if (typeof params.term_number === "number") search.set("term_number", String(params.term_number));
   if (params.status) search.set("status", params.status);
   const query = search.toString();
-  const response = await fetch(`${API_BASE_URL}/api/timetable/reevaluation/events${query ? `?${query}` : ""}`, {
+  const response = await fetchWithApiFallback(`/api/timetable/reevaluation/events${query ? `?${query}` : ""}`, {
     headers: getAuthHeaders(),
   });
   return handleResponse<ReevaluationEvent[]>(response, "Unable to load reevaluation events");
@@ -363,7 +389,7 @@ export async function listReevaluationEvents(
 export async function runCurriculumReevaluation(
   payload: RunReevaluationRequest,
 ): Promise<RunReevaluationResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/reevaluation/run`, {
+  const response = await fetchWithApiFallback(`/api/timetable/reevaluation/run`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -380,7 +406,7 @@ export async function listSlotLocks(programId: string, termNumber: number): Prom
 }
 
 export async function createSlotLock(payload: SlotLockCreate): Promise<SlotLock> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/locks`, {
+  const response = await fetchWithApiFallback(`/api/timetable/locks`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...getAuthHeaders() },
     body: JSON.stringify(payload),
@@ -389,7 +415,7 @@ export async function createSlotLock(payload: SlotLockCreate): Promise<SlotLock>
 }
 
 export async function deleteSlotLock(lockId: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/timetable/locks/${lockId}`, {
+  const response = await fetchWithApiFallback(`/api/timetable/locks/${lockId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });

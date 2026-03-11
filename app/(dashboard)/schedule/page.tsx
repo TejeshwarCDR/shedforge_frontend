@@ -1373,102 +1373,6 @@ export default function SchedulePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>View</CardTitle>
-            <CardDescription>
-              Use these filters only for viewing and downloading the timetable.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-              <div className="space-y-2">
-                <Label>Semester</Label>
-                <Select value={selectedSemester} onValueChange={setSelectedSemester}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="All semesters" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All semesters</SelectItem>
-                    {semesterOptions.map((semester) => (
-                      <SelectItem key={semester} value={String(semester)}>
-                        Semester {semester}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Section</Label>
-                <Select value={selectedSection} onValueChange={setSelectedSection}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="All sections" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All sections</SelectItem>
-                    {sectionOptions.map((section) => (
-                      <SelectItem key={section} value={section}>
-                        Section {section}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Faculty</Label>
-                <Select value={selectedFacultyId} onValueChange={setSelectedFacultyId}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="All faculty" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All faculty</SelectItem>
-                    {facultyOptions.map((item) => (
-                      <SelectItem key={item.id} value={item.id}>
-                        {item.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Classroom</Label>
-                <Select value={selectedRoomId} onValueChange={setSelectedRoomId}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="All classrooms" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All classrooms</SelectItem>
-                    {roomOptions.map((item) => (
-                      <SelectItem key={item.id} value={item.id}>
-                        {item.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Download Format</Label>
-                <Select value={exportFormat} onValueChange={(value) => setExportFormat(value as ExportFormat)}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pdf">PDF</SelectItem>
-                    <SelectItem value="xlsx">XLSX</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge variant="outline">{viewScopeLabel}</Badge>
-              <Button variant="outline" onClick={handleDownload} disabled={!filteredSlots.length}>
-                <Download className="mr-2 h-4 w-4" />
-                Download View
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
             <CardTitle>Publish</CardTitle>
             <CardDescription>
               Configure publish scope filters. You can publish the entire timetable or only the filtered scope.
@@ -1604,6 +1508,102 @@ export default function SchedulePage() {
 
         <Card>
           <CardHeader>
+            <CardTitle>View</CardTitle>
+            <CardDescription>
+              Use these filters only for viewing and downloading the timetable.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+              <div className="space-y-2">
+                <Label>Semester</Label>
+                <Select value={selectedSemester} onValueChange={setSelectedSemester}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All semesters" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All semesters</SelectItem>
+                    {semesterOptions.map((semester) => (
+                      <SelectItem key={semester} value={String(semester)}>
+                        Semester {semester}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Section</Label>
+                <Select value={selectedSection} onValueChange={setSelectedSection}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All sections" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All sections</SelectItem>
+                    {sectionOptions.map((section) => (
+                      <SelectItem key={section} value={section}>
+                        Section {section}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Faculty</Label>
+                <Select value={selectedFacultyId} onValueChange={setSelectedFacultyId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All faculty" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All faculty</SelectItem>
+                    {facultyOptions.map((item) => (
+                      <SelectItem key={item.id} value={item.id}>
+                        {item.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Classroom</Label>
+                <Select value={selectedRoomId} onValueChange={setSelectedRoomId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All classrooms" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All classrooms</SelectItem>
+                    {roomOptions.map((item) => (
+                      <SelectItem key={item.id} value={item.id}>
+                        {item.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Download Format</Label>
+                <Select value={exportFormat} onValueChange={(value) => setExportFormat(value as ExportFormat)}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="pdf">PDF</SelectItem>
+                    <SelectItem value="xlsx">XLSX</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge variant="outline">{viewScopeLabel}</Badge>
+              <Button variant="outline" onClick={handleDownload} disabled={!filteredSlots.length}>
+                <Download className="mr-2 h-4 w-4" />
+                Download View
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
             <CardTitle>Editing Controls</CardTitle>
             <CardDescription>
               Drag any class slot to a teaching cell. View filters are applied directly to the weekly grid.
@@ -1655,253 +1655,6 @@ export default function SchedulePage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <CardTitle>Conflicts & Resolution</CardTitle>
-                <CardDescription>
-                  Full conflict audit for the active schedule payload, including unresolved, auto-resolved, and manually resolved items.
-                </CardDescription>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setConflictReviewRefreshNonce((previous) => previous + 1)}
-                disabled={isReviewLoading || !workingPayload}
-              >
-                <RefreshCw className={`mr-2 h-4 w-4 ${isReviewLoading ? "animate-spin" : ""}`} />
-                Re-verify
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => void handleResolveAllConflicts()}
-                disabled={isResolveAllBusy || !workingPayload}
-              >
-                {isResolveAllBusy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                Auto Resolve All
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="outline">
-                Payload: {workingPayload ? `${workingPayload.timetableData.length} slots` : "Not loaded"}
-              </Badge>
-              {conflictReview ? <Badge variant="outline">Review Source: {conflictReview.source}</Badge> : null}
-            </div>
-
-            <div className="grid gap-3 md:grid-cols-4">
-              <div className="rounded-md border bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">Unresolved conflicts</p>
-                <p className="text-xl font-semibold">{pendingReviewConflicts.length}</p>
-              </div>
-              <div className="rounded-md border bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">Resolved conflicts</p>
-                <p className="text-xl font-semibold">{resolvedReviewCount}</p>
-              </div>
-              <div className="rounded-md border bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">Auto-resolved</p>
-                <p className="text-xl font-semibold">{autoResolvedReviewConflicts.length}</p>
-              </div>
-              <div className="rounded-md border bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">Manually resolved</p>
-                <p className="text-xl font-semibold">{manualResolvedReviewConflicts.length}</p>
-              </div>
-            </div>
-
-            {conflictReviewError ? (
-              <p className="text-sm text-destructive">{conflictReviewError}</p>
-            ) : null}
-
-            {conflictReview?.constraintMismatches?.length ? (
-              <div className="rounded-md border border-amber-300 bg-amber-50 p-3">
-                <p className="text-xs font-semibold text-amber-800">Constraint mismatches detected</p>
-                <ul className="mt-2 space-y-1 text-xs text-amber-900">
-                  {conflictReview.constraintMismatches.slice(0, 8).map((item, index) => (
-                    <li key={`${item}-${index}`}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-              <div className="space-y-3">
-                <p className="text-sm font-medium">Unresolved Conflicts</p>
-                {!workingPayload ? (
-                  <div className="rounded-md border p-4 text-sm text-muted-foreground">
-                    No schedule payload loaded yet. Generate and save a timetable first, then re-verify conflicts.
-                  </div>
-                ) : isReviewLoading ? (
-                  <div className="rounded-md border p-4 text-sm text-muted-foreground">Analyzing conflicts...</div>
-                ) : pendingReviewConflicts.length ? (
-                  pendingReviewConflicts.map((conflict, index) => (
-                    <div key={`${conflict.id}-${index}`} className="rounded-lg border p-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-semibold">{conflictLabel(conflict.conflict_type)}</p>
-                        <Badge variant={conflict.severity === "hard" ? "outline" : "secondary"}>
-                          {conflict.severity === "hard" ? "Hard" : "Soft"}
-                        </Badge>
-                      </div>
-                      <p className="mt-2 text-xs text-muted-foreground">{conflict.description || "No description provided."}</p>
-                      {conflict.affected_slots.length ? (
-                        <p className="mt-2 text-xs text-muted-foreground">
-                          Affected slots: {conflict.affected_slots.join(", ")}
-                        </p>
-                      ) : null}
-                    </div>
-                  ))
-                ) : (
-                  <div className="rounded-md border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-700">
-                    No unresolved conflicts for the current schedule payload.
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-3">
-                <p className="text-sm font-medium">Resolved Conflicts</p>
-
-                <div className="space-y-2 rounded-lg border bg-muted/20 p-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Automatic Resolver</p>
-                  {!workingPayload ? (
-                    <p className="text-xs text-muted-foreground">Load a timetable payload to see resolver history.</p>
-                  ) : autoResolvedReviewConflicts.length ? (
-                    <div className="max-h-52 space-y-2 overflow-y-auto pr-1">
-                      {autoResolvedReviewConflicts.map((conflict, index) => (
-                        <div key={`${conflict.id}-${index}`} className="rounded-md border bg-background p-2 text-xs">
-                          <p className="font-medium">{conflictLabel(conflict.conflict_type)}</p>
-                          <p className="mt-1 text-muted-foreground">{conflict.description || "No description provided."}</p>
-                          <p className="mt-1 text-emerald-700">{conflictResolutionDetail(conflict)}</p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground">No auto-resolved conflicts reported for this payload.</p>
-                  )}
-                </div>
-
-                <div className="space-y-2 rounded-lg border bg-muted/20 p-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Manual Actions</p>
-                  {!workingPayload ? (
-                    <p className="text-xs text-muted-foreground">Load a timetable payload to see manual resolutions.</p>
-                  ) : manualResolvedReviewConflicts.length ? (
-                    <div className="max-h-52 space-y-2 overflow-y-auto pr-1">
-                      {manualResolvedReviewConflicts.map((conflict, index) => (
-                        <div key={`${conflict.id}-${index}`} className="rounded-md border bg-background p-2 text-xs">
-                          <p className="font-medium">{conflictLabel(conflict.conflict_type)}</p>
-                          <p className="mt-1 text-muted-foreground">{conflict.description || "No description provided."}</p>
-                          <p className="mt-1 text-indigo-700">{conflictResolutionDetail(conflict)}</p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground">No manually resolved conflicts recorded yet.</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5" />
-              Change Requests
-            </CardTitle>
-            <CardDescription>
-              Student proposals go to faculty for approval. Faculty proposals go to class representative approval.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="outline">Pending: {pendingRequests.length}</Badge>
-              <Badge variant="outline">Total: {changeRequests.length}</Badge>
-              <Button variant="outline" size="sm" onClick={() => void loadChangeRequests()} disabled={requestsLoading}>
-                <RefreshCw className={`mr-2 h-4 w-4 ${requestsLoading ? "animate-spin" : ""}`} />
-                Refresh Requests
-              </Button>
-            </div>
-
-            {pendingRequests.length ? (
-              <div className="space-y-3">
-                {pendingRequests.map((item) => (
-                  <div key={item.id} className="rounded-lg border p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-semibold">Request {item.id.slice(0, 8)}</p>
-                      <Badge variant="outline">Pending Approval</Badge>
-                    </div>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {item.requestedByRole} requested slot <span className="font-mono">{item.slotId}</span> to
-                      {" "}{item.proposal.day} {item.proposal.startTime}-{item.proposal.endTime}
-                      {item.proposal.requestKind ? ` • ${item.proposal.requestKind.replaceAll("_", " ")}` : ""}
-                      {item.proposal.roomId ? ` • room ${item.proposal.roomId}` : ""}
-                      {item.proposal.facultyId ? ` • teacher ${item.proposal.facultyId}` : ""}
-                      {item.proposal.section ? ` • section ${item.proposal.section}` : ""}.
-                    </p>
-                    {item.requestNote ? (
-                      <p className="mt-1 text-xs text-muted-foreground">Note: {item.requestNote}</p>
-                    ) : null}
-
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <Button
-                        size="sm"
-                        onClick={() => void handleDecideRequest(item.id, "approve")}
-                        disabled={requestDecisionBusyId === item.id}
-                      >
-                        {requestDecisionBusyId === item.id ? (
-                          <span className="flex items-center gap-2">
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                            Applying
-                          </span>
-                        ) : (
-                          <span className="flex items-center gap-2">
-                            <CheckCircle2 className="h-4 w-4" />
-                            Approve & Apply
-                          </span>
-                        )}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => void handleDecideRequest(item.id, "reject")}
-                        disabled={requestDecisionBusyId === item.id}
-                      >
-                        Reject
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">No pending change requests.</p>
-            )}
-
-            {recentRequests.length ? (
-              <div className="space-y-2 rounded-md border bg-muted/20 p-3">
-                <p className="text-sm font-medium">Recent Requests</p>
-                <div className="max-h-52 space-y-2 overflow-y-auto">
-                  {recentRequests.map((item) => (
-                    <div key={item.id} className="rounded-md border bg-background p-2 text-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-medium">{item.id.slice(0, 8)}</p>
-                        <Badge variant={item.status === "applied" ? "default" : "secondary"}>{item.status}</Badge>
-                      </div>
-                      <p className="mt-1 text-muted-foreground">
-                        {item.requestedByRole}
-                        {" -> "}
-                        {item.approverRole ?? "approver"}
-                        {" • "}
-                        {item.proposal.day} {item.proposal.startTime}-{item.proposal.endTime}
-                        {item.proposal.requestKind ? ` • ${item.proposal.requestKind.replaceAll("_", " ")}` : ""}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </CardContent>
-        </Card>
       </div>
     </>
   );
